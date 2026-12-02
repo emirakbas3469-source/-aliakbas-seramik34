@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Akbaş | Seramik Ustası - Fayans, Banyo, Mutfak, Zemin Kaplama</title>
+<meta name="description" content="Ali Akbaş - Seramik ustası. Seramik döşeme, fayans uygulaması, banyo yenileme, mutfak tadilatı, zemin kaplama ve duş alanı uygulamaları. WhatsApp'tan hemen teklif alın.">
+<meta name="theme-color" content="#0f4c5c">
+<style>
+:root{
+  --teal:#0f4c5c; --teal-d:#0a3641; --sand:#f6f1e9; --terra:#e07a3f; --ink:#1d2a2e; --muted:#5d6b70; --wa:#25d366; --wa-d:#1ebe5a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(246,241,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e4dccd}
+.nav{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--teal)}
+.brand span{color:var(--terra)}
+.nav a.call{background:var(--teal);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+
+.hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.12;
+  background-image:
+    linear-gradient(#fff 1px,transparent 1px),
+    linear-gradient(90deg,#fff 1px,transparent 1px);
+  background-size:44px 44px}
+.hero .wrap{position:relative;padding:54px 18px 60px}
+.tag{display:inline-block;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:13px;margin-bottom:16px}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.1;margin-bottom:14px}
+h1 em{font-style:normal;color:#ffc58f}
+.hero p{max-width:560px;color:#d6e6ea;font-size:17px;margin-bottom:26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:.15s}
+.btn.wa{background:var(--wa);color:#04210f}
+.btn.wa:hover{background:var(--wa-d)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+section{padding:52px 0}
+h2{font-size:clamp(24px,5vw,34px);color:var(--teal);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:22px;border:1px solid #eadfcd;box-shadow:0 2px 0 #eadfcd;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,76,92,.12)}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:6px;color:var(--teal-d)}
+.card p{color:var(--muted);font-size:15px}
+
+.why{background:#fff;border-top:1px solid #eadfcd;border-bottom:1px solid #eadfcd}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.pt{padding:4px 0}
+.pt b{display:block;color:var(--terra);font-size:15px;margin-bottom:2px}
+.pt span{color:var(--muted);font-size:15px}
+
+.formbox{background:#fff;border-radius:20px;padding:26px;border:1px solid #eadfcd;max-width:640px;margin:0 auto;box-shadow:0 10px 30px rgba(15,76,92,.08)}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px;color:var(--teal-d)}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid #d9cfbd;border-radius:10px;font:inherit;background:#fffdf9;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,76,92,.15)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+.formbox .btn{width:100%;justify-content:center;margin-top:22px}
+.note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.err{color:#b3261e;font-size:13px;margin-top:6px;display:none}
+
+.contact{text-align:center}
+.phone{font-size:clamp(26px,6vw,38px);font-weight:800;color:var(--teal);display:inline-block;margin:6px 0 16px}
+footer{background:var(--teal-d);color:#a9c3c9;text-align:center;padding:22px 18px;font-size:14px;padding-bottom:90px}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--wa);color:#04210f;font-weight:700;padding:14px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px}
+.fab:hover{background:var(--wa-d)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Ali <span>Akbaş</span> · Seramik Ustası</div>
+    <a class="call" href="tel:+905385620955">📞 Ara</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">Seramik · Fayans · Zemin Kaplama</span>
+    <h1>Temiz işçilik, <em>düzgün derz</em>, sağlam uygulama.</h1>
+    <p>Banyo, mutfak ve zemin kaplama işlerinizde profesyonel seramik ustası. Metrekarenizi yazın, işi seçin, WhatsApp'tan hemen teklif alın.</p>
+    <div class="btns">
+      <a class="btn wa" href="#teklif">💬 Ücretsiz Teklif Al</a>
+      <a class="btn ghost" href="tel:+905385620955">📞 0538 562 09 55</a>
+    </div>
+  </div>
+</div>
+
+<section id="hizmetler">
+  <div class="wrap">
+    <h2>Hizmetlerimiz</h2>
+    <p class="sub">Evinizin ıslak ve yoğun kullanılan alanları için komple çözüm.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🟫</div><h3>Seramik Döşeme</h3><p>Salon, mutfak, balkon ve teras için düzgün, payandalı ve sağlam seramik döşeme.</p></div>
+      <div class="card"><div class="ico">🧱</div><h3>Fayans Uygulaması</h3><p>Duvar fayansı, mutfak tezgâh arası ve dekoratif fayans işleri; hizalı ve temiz derz.</p></div>
+      <div class="card"><div class="ico">🛁</div><h3>Banyo Yenileme</h3><p>Eski kaplamayı söküp yalıtımdan kaplamaya kadar komple banyo yenileme.</p></div>
+      <div class="card"><div class="ico">🍳</div><h3>Mutfak Tadilatı</h3><p>Zemin ve duvar kaplamaları dahil mutfağınızı baştan yenileyin.</p></div>
+      <div class="card"><div class="ico">⬜</div><h3>Zemin Kaplama</h3><p>Ev, iş yeri ve ortak alanlar için dayanıklı zemin kaplama uygulamaları.</p></div>
+      <div class="card"><div class="ico">🚿</div><h3>Duş Alanı Uygulamaları</h3><p>Su yalıtımına dikkat edilen, eğimi doğru duş teknesi ve duş alanı kaplamaları.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Neden Ali Akbaş?</h2>
+    <p class="sub">Küçük işten komple tadilata, aynı titizlik.</p>
+    <div class="points">
+      <div class="pt"><b>✔ Düzgün işçilik</b><span>Seviye, derz ve hizaya dikkat edilir.</span></div>
+      <div class="pt"><b>✔ Net bilgilendirme</b><span>İşe başlamadan önce ne yapılacağı konuşulur.</span></div>
+      <div class="pt"><b>✔ Temiz çalışma</b><span>İş bitince alan toparlanır.</span></div>
+      <div class="pt"><b>✔ Kolay ulaşım</b><span>WhatsApp'tan yazın, hızlıca dönüş yapılır.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="teklif">
+  <div class="wrap">
+    <h2 style="text-align:center">WhatsApp'tan Teklif İsteyin</h2>
+    <p class="sub" style="text-align:center">Formu doldurun, mesaj hazır şekilde WhatsApp'ta açılsın.</p>
+    <form class="formbox" id="f" novalidate>
+      <label for="ad">Adınız Soyadınız</label>
+      <input id="ad" type="text" placeholder="Örn: Mehmet Yılmaz" autocomplete="name">
+
+      <label for="is">Yapılacak İş</label>
+      <select id="is">
+        <option value="">Seçiniz...</option>
+        <option>Seramik Döşeme</option>
+        <option>Fayans Uygulaması</option>
+        <option>Banyo Yenileme</option>
+        <option>Mutfak Tadilatı</option>
+        <option>Zemin Kaplama</option>
+        <option>Duş Alanı Uygulaması</option>
+        <option>Diğer / Birkaç iş birden</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label for="m2">Alan (m²)</label>
+          <input id="m2" type="number" inputmode="decimal" min="1" step="0.1" placeholder="Örn: 25">
+        </div>
+        <div>
+          <label for="ilce">Semt / İlçe (isteğe bağlı)</label>
+          <input id="ilce" type="text" placeholder="Örn: Kadıköy">
+        </div>
+      </div>
+
+      <label for="not">Notunuz (isteğe bağlı)</label>
+      <textarea id="not" rows="3" placeholder="Eski kaplama sökülecek mi, malzeme kimden olacak vb."></textarea>
+
+      <div class="err" id="err">Lütfen yapılacak işi seçin ve m² değerini yazın.</div>
+
+      <button class="btn wa" type="submit">💬 WhatsApp'tan Gönder</button>
+      <p class="note">Mesaj doğrudan Ali Akbaş'ın WhatsApp'ına gider.</p>
+    </form>
+  </div>
+</section>
+
+<section class="contact" style="padding-top:10px">
+  <div class="wrap">
+    <h2>İletişim</h2>
+    <a class="phone" href="tel:+905385620955">0538 562 09 55</a>
+    <div class="btns" style="justify-content:center">
+      <a class="btn wa" href="https://wa.me/905385620955" target="_blank" rel="noopener">WhatsApp'tan Yaz</a>
+      <a class="btn" style="background:var(--teal);color:#fff" href="tel:+905385620955">Hemen Ara</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Ali Akbaş · Seramik Ustası</footer>
+
+<a class="fab" href="https://wa.me/905385620955" target="_blank" rel="noopener" aria-label="WhatsApp">💬 WhatsApp</a>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ad = document.getElementById('ad').value.trim();
+  var is = document.getElementById('is').value;
+  var m2 = document.getElementById('m2').value.trim();
+  var ilce = document.getElementById('ilce').value.trim();
+  var nt = document.getElementById('not').value.trim();
+  var err = document.getElementById('err');
+  if(!is || !m2 || Number(m2) <= 0){ err.style.display='block'; return; }
+  err.style.display='none';
+  var msg = 'Merhaba Ali Usta, siteden yazıyorum.\n' +
+    (ad ? 'Ad: ' + ad + '\n' : '') +
+    'Yapılacak iş: ' + is + '\n' +
+    'Alan: ' + m2 + ' m²\n' +
+    (ilce ? 'Semt/İlçe: ' + ilce + '\n' : '') +
+    (nt ? 'Not: ' + nt + '\n' : '') +
+    'Teklif alabilir miyim?';
+  window.open('https://wa.me/905385620955?text=' + encodeURIComponent(msg), '_blank');
+});
+</script>
+</body>
+</html>
